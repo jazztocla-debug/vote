@@ -126,6 +126,10 @@ input,textarea,select{width:100%;border:2px solid var(--ink);border-radius:12px;
 .door b{font:400 36px/1.1 Jua,"Noto Sans KR",sans-serif}
 .door.s{background:var(--red);color:#fff;box-shadow:0 6px 0 #a51d18}.door.t{background:var(--ink);color:#fff;box-shadow:0 6px 0 #0f0a1d}
 .door:active{transform:translateY(4px)}
+.td .paper h2{font-size:clamp(30px,5vw,46px)}.tdn{font:400 clamp(60px,13vw,120px)/1.15 Jua,"Noto Sans KR",sans-serif}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:22px}
+.nums>div{background:#fff;border:2px solid var(--line);border-radius:18px;padding:18px;text-align:center}.nums span{font-weight:700}
+.nums b{display:block;font:400 clamp(64px,10vw,130px)/1.1 Jua,"Noto Sans KR",sans-serif}.nums small{font-size:.35em;color:var(--soft)}
 </style></head><body><div id="mode" hidden>연습 모드예요. 이 브라우저의 탭끼리만 연결돼요. 학생 기기와 하려면 깃허브에 올린 주소로 열어 주세요.</div><div id="app"></div><div id="toast" role="status" hidden></div>
 <script>/* QR Code Generator for JavaScript, Copyright (c) 2009 Kazuhiko Arase, MIT License */
 //---------------------------------------------------------------------
@@ -2439,7 +2443,7 @@ var qrcode = function() {
 <script>{
 /* 질문 은행: [갈래, 방식, 질문, 보기, 고르는 수]
    방식 n=친구 이름, c=객관식, o=그렇다/아니다, t=주관식 · 고르는 수 0=제한 없음 */
-const CATS=[["name","친구 이름 투표"],["opp","이성 친구 투표"],["truth","솔직한 진실게임"],["mind","평소 생각"],["bal","둘 중 하나"],["multi","여러 개 고르기"],["friend","친구 사이"],["class","우리 반 이야기"],["write","글로 쓰기"],["winter","겨울방학과 새해"]];
+const CATS=[["real","진짜 진실게임"],["name","친구 이름 투표"],["opp","이성 친구 투표"],["truth","솔직한 진실게임"],["mind","평소 생각"],["bal","둘 중 하나"],["multi","여러 개 고르기"],["friend","친구 사이"],["class","우리 반 이야기"],["write","글로 쓰기"],["winter","겨울방학과 새해"]];
 const BANK=[];
 const add=(cat,type,list)=>list.forEach(x=>{const [q,o,m]=Array.isArray(x)?x:[x];BANK.push({cat,type,q,o:o?o.split("|"):[],max:m??1})});
 add("name","n",[
@@ -2467,7 +2471,14 @@ add("write","t",["우리 반을 다섯 글자로 나타낸다면?","지금 가�
 add("winter","c",[["겨울방학에 가장 하고 싶은 것은?","늦잠 자기|눈썰매 타기|여행 가기|게임 실컷 하기|친구 집에서 놀기"],["겨울 간식 최고는?","붕어빵|호떡|군고구마|어묵|귤"],["새해 첫날 나는?","해돋이 보기|떡국 먹기|늦잠 자기|세배 연습하기"],["세뱃돈을 받으면?","저금하기|바로 쓰기|부모님께 맡기기|반반 나누기"],["새해에 꼭 해 보고 싶은 일을 모두 골라 주세요.","운동 시작하기|책 많이 읽기|새 친구 사귀기|일찍 일어나기|악기 배우기|편식 줄이기",0],["5학년이 되면 가장 기대되는 것은?","새 친구|새 선생님|실과 수업|키 크기|아직 4학년이 좋다"]]);
 add("winter","t",["올해의 나에게 상을 준다면 상 이름은?","새해에 이루고 싶은 소원 하나는?","헤어지기 전에 우리 반에 하고 싶은 말은?"]);
 add("winter","n",["5학년 때도 같은 반이 되고 싶은 친구는?","방학 계획표를 끝까지 지킬 것 같은 친구는?","눈사람을 가장 크게 만들 것 같은 친구는?"]);
-const LOCK={"s":"c227a02cfc3eec5c646c74668c8dbbee","i":"9b1dd3ebd6c416e829627d8d","d":"25530097c0d0a4b084fee1c833f44652b329fe44b695ab4c426b69f349963b640d209bb056ab1ab7509b8d24707273620443249acc63694caafb55e07fdef3b6d1596e44a874b69d1584155b7ab787683749655aecc2e361fe95a7e8ea85c0625699c4fd2f60ec424a450e5366c2a5bc5870dae12eaac5e5b261aadc25283b8fab65fd3e36c940314148b767ede4eddb22304d3296ee8791f21e82762793a289216819878d524a883d1fd39a081e73b6afb0d4e852d0b2692c51fd932e9cda20eb4da6cd8778bc906b4b0804bbd504645ed95583106be9d46abb9f2eb7182a1f1f9cfc0058bb597f67eb16471d267b45221328dc14bf2a89c78487a862a2","n":600000}; // 암호로 잠근 우리 반 명단
+add("name","n",["사실은 고마웠는데 말하지 못한 친구는?","올해 몰랐던 멋진 점을 새로 알게 된 친구는?","비밀 하나를 털어놓는다면 들려주고 싶은 친구는?","내가 배우고 싶은 점이 있는 친구는?"]);
+add("truth","t",["아무에게도 말하지 않은 나의 비밀 습관은?","지금까지 했던 가장 귀여운 거짓말은?","지금 생각해도 웃음이 나는 나의 실수는?","사실은 무서워하는 것 한 가지는?"]);
+add("truth","o",["혼자 있을 때 나 자신과 대화한 적이 있다.","친구의 생일을 깜빡하고 모른 척한 적이 있다."]);
+const TRUTH=["지금까지 했던 가장 귀여운 거짓말은?","아무도 모르는 나의 특이한 습관은?","가장 창피했지만 지금은 웃을 수 있는 일은?","최근에 몰래 웃음을 참았던 순간은?","사실은 아직도 무서워하는 것은?","잠들기 전에 가장 자주 하는 생각은?","어릴 때 진짜라고 믿었던 엉뚱한 이야기는?","부모님 몰래 먹어 본 간식은?","사실은 잘 못하는데 잘하는 척한 것은?","올해 가장 뿌듯했던 순간은?","하루 동안 투명 인간이 된다면 가장 먼저 할 일은?","내가 가장 자주 하는 핑계는?","최근에 고마웠는데 말하지 못한 일은?","내가 받은 가장 기억에 남는 칭찬은?","선생님께 솔직하게 부탁하고 싶은 것 하나는?","급식에 나오면 속으로 만세를 부르는 음식은?","나의 숨은 재주 한 가지는?","한 가지 버릇을 고칠 수 있다면 무엇을 고칠까?","요즘 푹 빠져 있는 것은?","1학년의 나를 만나면 해 주고 싶은 말은?"];
+const DARE=["동물 흉내를 5초 동안 내기","로봇처럼 걸어서 교실 앞까지 갔다 오기","한 발로 서서 구구단 7단 말하기","뉴스 앵커처럼 오늘 급식 소개하기","가장 웃긴 표정으로 3초 버티기","모두에게 응원 한마디 크게 외치기","느린 동작으로 축구 골 넣는 장면 보여 주기","눈 감고 칠판에 고양이 그리기","선생님 말투 따라 하기","내 이름으로 삼행시 짓기","사극 말투로 자기소개하기","혀 꼬이는 말 하기: 간장 공장 공장장","공기로 연주하기: 악기 하나를 골라 5초","반 친구 모두와 가위바위보 한 판 하기","광고 모델처럼 내 필통 소개하기","10초 동안 웃지 않고 버티기","외계인 말로 인사하고 뜻 알려 주기","몸으로 숫자 8 만들기","옆자리 친구에게 칭찬 한마디 하기","다음 뽑기 때 두구두구 북소리 내 주기"];
+add("real","o",["학교에 오기 싫었던 날이 있다.","친구에게 서운했는데 괜찮다고 말한 적이 있다.","친구 앞에서는 웃었지만 속으로는 속상했던 적이 있다.","잘못한 것을 다른 사람 탓으로 돌린 적이 있다.","부모님께 혼날까 봐 숨긴 일이 있다.","친구의 비밀을 다른 사람에게 말한 적이 있다.","친구가 놀림받는데 못 본 척한 적이 있다.","친구와 다투고 내가 잘못한 것을 알면서도 사과하지 않은 적이 있다.","단체 대화방에서 빠진 것 같아 서운했던 적이 있다.","친한 친구에게도 말하지 못한 고민이 있다.","발표할 때 떨려서 손을 들지 않은 적이 있다.","모르는데 안다고 고개를 끄덕인 적이 있다.","나와 친구를 비교하고 속상했던 적이 있다.","혼자 있고 싶은데 말하지 못한 적이 있다.","친구를 따라 하고 싶어서 마음에 없는 말을 한 적이 있다.","선생님께 서운했던 적이 있다.","공부 때문에 울어 본 적이 있다.","형제나 자매, 사촌이 부러웠던 적이 있다.","친구에게 먼저 다가가고 싶었는데 용기가 나지 않은 적이 있다.","우리 반이 헤어지면 울 것 같다."]);
+BANK.filter(b=>b.cat=="real").forEach(b=>b.show="num");
+const LOCK={"s":"a29d09515263bb96d0529047bf08e3a9","i":"2b6317cf2977c1af58984b0b","d":"bbb245c136308c595eaaf47d94012b23e56459acfffa27dafd66e52a3056d7fc3050afb428758566458b97ad83800326924ee4dd6d714cd84d8a28e0f870be00a5d34dd4741a95b6fcabe0288ff5cd9d2025b5af38e83898d0a2b0ce7f333dff0d4894093c20ace99b88378827928e81a976d8e27b66002075e4cd4de27996e86471cf911fe7cdbb54051d0ad827c35dc64f7df648b7237730f6bc389f6823f3bce88cb1fa1b75a4e6867d9730a15eb40bfbc98da453ed59143131518e5d3b4eac06e6a45e5331ced617be7853f5e6ab8e6326ce8019f75e30e9800770ead49f2d12920ef12dcc56a864f497076fcdfae7e2ec0bc982a3f546bae523bc4874179a40715e53d32b884be2a57b6869fa50be114de6ed3d0c7f4b5ba2dc462a7684566b5a4b5381dea476e7ce1c963eca9432e6192de669fd51ebe566f21e3bab94861875cd524bbbbf14eac18e90f729d29924eecc9628be93650a6d0d4d237df83892101cb5d810141e5fa8aa5537c5ffa504d703cadd5023c0ca32d345cf1355fd70c71cda893f78914a599f66ef8649014cf45d81300e7989926d10a65ac641f980cef37f2d197f776dbaa3ff396b5c5ef90e7d9bb5889ac88cb6cd7eb7723779c8ee54015df035cff76f1868f12e08c38b2e6dae9657970a197595bab472860763ee950d298912a2aed9657822010fb48af46c7db7767f08e1c4edfee10c2b296825e67caa03037d012dc05eaa3a012767f3d234ea","n":600000}; // 암호로 잠근 우리 반 명단
 const TYPES={n:"친구 이름",c:"객관식",o:"그렇다/아니다",t:"주관식"};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],APP=$("#app");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
@@ -2603,6 +2614,7 @@ function resultHTML(cur,p,edit){
   if(cur.type=="n"){
     const list=rs=>rs.length?`<div class="rank">${rs.map(x=>`<div class="rk r${x.r}"><span class="r">${x.r}위</span><div><b>${esc(x.l)}</b>${who(x.w)}</div><span class="v">${x.v}표</span></div>`).join("")}</div>`:"<p>표를 받은 친구가 없어요.</p>";
     return cur.pool=="opp"?`<div class="two"><div><h3>남학생들이 뽑은 여학생</h3>${list(p.rows.filter(x=>x.g=="f"))}</div><div><h3>여학생들이 뽑은 남학생</h3>${list(p.rows.filter(x=>x.g=="m"))}</div></div>`:list(p.rows)}
+  if(cur.show=="num")return`<div class="nums">${p.rows.map(x=>`<div><span>${esc(x.l)}</span><b>${x.v}<small>명</small></b>${who(x.w)}</div>`).join("")}</div>`;
   const mx=Math.max(1,...p.rows.map(x=>x.v));
   return`<div class="bars">${p.rows.map(x=>`<div class="bar ${x.v==mx?"top":""}"><div class="hd"><span>${esc(x.l)}</span><span>${x.v}명 (${Math.round(x.v/p.total*100)}%)</span></div><div class="tr"><i style="width:${x.v/p.total*100}%"></i></div>${who(x.w)}</div>`).join("")}</div>`;
 }
@@ -2699,7 +2711,7 @@ function student(code,R,me,dev){
       await S.set(`${code}/votes/${c.id}/${t}`,JSON.stringify(c.anon?{a}:{a,w:me}));await S.set(`${code}/done/${c.id}/s${me}`,1);sess(`v_${code}_${c.id}`,{t,a,done:true});draw()});
   }
   let here=true;offs.push(()=>here=false); // 방이 통째로 닫힌 것인지, 자리만 비운 것인지 잠깐 기다려 가린다
-  offs.push(S.on(code+"/room",v=>{if(!v&&here){leave();toast("선생님이 방을 닫았어요.")}}));
+  offs.push(S.on(code+"/room",v=>{if(v)R=J(v)||R;else if(here){leave();toast("선생님이 방을 닫았어요.")}}));
   offs.push(S.on(`${code}/seats/s${me}`,v=>{if(v!==dev)setTimeout(()=>{if(here)pickName(code,R,dev)},400)}));
   offs.push(S.on(code+"/pub",v=>{pub=J(v);draw()}));
   offs.push(S.on(code+"/cur",v=>{cur=J(v);draw()}));
@@ -2717,14 +2729,14 @@ async function unlock(pw){
 async function teacher(){
   if(REAL)S=hostStore();
   if(CL)await connect();
-  clear();if(!LS.get("ok"))return gate();
-  const t=LS.get("room");if(t)S.once(t+"/room").then(v=>{const r=J(v);r?desk(t,r):(LS.set("room",null),roster())},e=>{dbErr(e);roster()});else roster();
+  clear();const li=LS.get("list",[]);if(!LS.get("ok")||(LS.get("lv")!=2&&li.some(p=>!p.g)))return gate();
+  const t=LS.get("room");if(t)S.once(t+"/room").then(v=>{const r=J(v);if(r?.list.some(p=>!p.g)){r.list.forEach(p=>p.g=p.g||li.find(q=>q.n==p.n)?.g||"");S.set(t+"/room",JSON.stringify(r)).catch(()=>{})}r?desk(t,r):(LS.set("room",null),roster())},e=>{dbErr(e);roster()});else roster();
 }
 function gate(){
   APP.innerHTML=`<main class="tch"><section class="card gate"><h2>교사용</h2>${CL&&BOOTH?'<p class="named">이 기기는 클로드 저장소에 연결되지 않았어요. 방은 만들 수 없고, 이 기기 한 대로 돌아가며 투표할 수 있어요.</p>':""}<p>암호를 넣으면 우리 반 명단이 열려요. 이 컴퓨터에서는 한 번만 넣으면 돼요.</p><form id="gf"><input id="gp" autocomplete="off" autocapitalize="off" aria-label="암호" placeholder="암호"><button class="go">열기</button><p class="err" id="ge"></p></form><hr style="border:0;border-top:2px dashed var(--line);margin:8px 0 16px"><label for="own" style="font-weight:700">암호가 없으면 명단을 붙여 넣어요 (한 줄에 한 명)</label><textarea id="own" rows="5" style="margin:8px 0" placeholder="1 홍길동"></textarea><button class="sub wide" id="os">이 명단으로 시작</button><button class="txt" id="hm">처음 화면으로</button></section></main>`;
   $("#hm").onclick=home;
-  $("#os").onclick=()=>{const l=$("#own").value.split(/[\n,]/).map(x=>x.replace(/^[\s\d.)]+/,"").trim().slice(0,12)).filter(Boolean);if(l.length<2)return toast("이름을 두 명 이상 넣어 주세요.");LS.set("list",l.map(n=>({n,g:""})));LS.set("ok",1);teacher()};
-  $("#gf").onsubmit=async e=>{e.preventDefault();$("#ge").textContent="여는 중…";try{const l=await unlock($("#gp").value);if(!LS.get("list"))LS.set("list",l.map(n=>({n,g:""})));LS.set("ok",1);teacher()}catch(x){$("#ge").textContent="암호가 맞지 않아요."}};
+  $("#os").onclick=()=>{const l=$("#own").value.split(/[\n,]/).map(x=>x.replace(/^[\s\d.)]+/,"").trim().slice(0,12)).filter(Boolean);if(l.length<2)return toast("이름을 두 명 이상 넣어 주세요.");LS.set("list",l.map(n=>({n,g:""})));LS.set("ok",1);LS.set("lv",2);teacher()};
+  $("#gf").onsubmit=async e=>{e.preventDefault();$("#ge").textContent="여는 중…";try{const l=await unlock($("#gp").value),o=LS.get("list");LS.set("list",o?o.map(p=>({...p,g:p.g||l.find(q=>q.n==p.n)?.g||""})):l);LS.set("lv",2);LS.set("ok",1);teacher()}catch(x){$("#ge").textContent="암호가 맞지 않아요."}};
 }
 function roster(){
   clear();const L=LS.get("list",[]);
@@ -2744,14 +2756,14 @@ function roster(){
   };draw();
 }
 function desk(code,R,first){
-  clear();let cur=null,seats={},done={},votes={},cat="name",ft="",find="",pickd=null,cfg=null,peek=false,hide=new Set(),voff=[],busy=false,used=new Set(LS.get("used",[]));
+  clear();let cur=null,seats={},done={},votes={},cat="real",ft="",find="",pickd=null,cfg=null,peek=false,hide=new Set(),voff=[],busy=false,used=new Set(LS.get("used",[]));
   const link=(CL||location.href.split("#")[0])+"#"+code,gOK=R.list.every(p=>p.g),inN=()=>Object.keys(seats).length;
   url("#teacher");
-  APP.innerHTML=`<main class="tch"><header class="bar0"><span ${BOOTH?"hidden":""}>방 번호</span><span class="num" ${BOOTH?"hidden":""}>${code}</span>${BOOTH?'<span class="j" style="font-size:24px">진실 투표함</span>':""}<span id="net" style="font-size:15px"></span><button class="sub" id="inv" ${BOOTH?"hidden":""}>QR 크게 보기</button><button class="sub" id="ppl" ${BOOTH?"hidden":""}></button><button class="sub" id="lg">지난 결과</button><span class="sp"></span><button class="sub" id="fs">전체 화면</button><button class="sub" id="cl">${BOOTH?"끝내기":"방 닫기"}</button></header><div id="tb"></div></main><div id="pop"></div>`;
+  APP.innerHTML=`<main class="tch"><header class="bar0"><span ${BOOTH?"hidden":""}>방 번호</span><span class="num" ${BOOTH?"hidden":""}>${code}</span>${BOOTH?'<span class="j" style="font-size:24px">진실 투표함</span>':""}<span id="net" style="font-size:15px"></span><button class="sub" id="inv" ${BOOTH?"hidden":""}>QR 크게 보기</button><button class="sub" id="ppl" ${BOOTH?"hidden":""}></button><button class="sub" id="td">진실 또는 도전</button><button class="sub" id="lg">지난 결과</button><span class="sp"></span><button class="sub" id="fs">전체 화면</button><button class="sub" id="cl">${BOOTH?"끝내기":"방 닫기"}</button></header><div id="tb"></div></main><div id="pop"></div>`;
   const pop=(h,on)=>{$("#pop").innerHTML=`<div class="pop"><div role="dialog">${h}<p style="margin-top:16px"><button class="sub" id="px">닫기</button></p></div></div>`;$("#px").onclick=()=>$("#pop").innerHTML="";on&&on()};
   const invite=()=>{const q=qrcode(0,"M");q.addData(link);q.make();pop(`<p>카메라로 찍거나, 학생용에서 방 번호를 넣어요</p><div class="qr">${q.createSvgTag({cellSize:6,margin:12,scalable:true})}</div><p class="big">${code}</p>${CL?"<p>클로드에 로그인한 기기만 들어올 수 있어요.</p>":""}<div class="row" style="justify-content:center"><button class="sub" id="cp">학생 주소 복사</button>${S.real?"":'<a class="sub" target="_blank" href="'+esc(link)+'" style="color:inherit">학생 화면 새 탭으로 열기</a>'}</div>`,()=>$("#cp").onclick=()=>copy(link))};
   const copy=t=>{try{navigator.clipboard.writeText(t).then(()=>toast("복사했어요."),()=>toast("복사가 막혀 있어요."))}catch(e){toast("복사가 막혀 있어요.")}};
-  $("#inv").onclick=invite;
+  $("#inv").onclick=invite;$("#td").onclick=truthDare;
   $("#fs").onclick=()=>{const d=document;d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen?.().catch(()=>toast("전체 화면을 쓸 수 없어요."))};
   $("#ppl").onclick=()=>pop(`<h2 style="font-size:28px;margin-bottom:12px">들어온 친구 ${inN()}명</h2><div class="chips" style="justify-content:center">${R.list.map((p,i)=>`<button class="chip ${seats["s"+i]?"in":""}" data-s="${i}" ${seats["s"+i]?"":"disabled"}>${esc(p.n)}</button>`).join("")}</div><p style="margin-top:14px">이름을 잘못 고른 학생이 있으면, 그 이름을 눌러 자리를 비워 주세요.</p>`,()=>$$("[data-s]").forEach(b=>b.onclick=()=>{S.del(`${code}/seats/s${b.dataset.s}`).catch(dbErr);$("#pop").innerHTML="";toast("자리를 비웠어요.")}));
   $("#lg").onclick=()=>{const l=LS.get("log",[]);const flat=l.map(x=>`■ ${x.q}\n`+(x.rows?x.rows.map(r=>`  ${r.r?r.r+"위 ":""}${r.l}: ${r.v}표`).join("\n"):x.notes.map(n=>"  - "+n.x).join("\n"))).join("\n\n");
@@ -2759,7 +2771,7 @@ function desk(code,R,first){
   $("#cl").onclick=()=>pop(`<h2 style="font-size:28px">${BOOTH?"투표를 끝낼까요?":"방을 닫을까요?"}</h2><p style="margin:10px 0 16px">이 기기에 있는 투표 기록과 지난 결과가 모두 지워져요. 되돌릴 수 없어요.</p><button class="go" id="yes">지우고 끝내기</button>`,()=>$("#yes").onclick=async()=>{try{await S.del(code)}catch(e){return dbErr(e)}S.unhost?.();LS.set("room",null);LS.set("log",[]);voff.forEach(f=>f());roster()});
 
   /* 질문 고르기 */
-  const base=b=>({q:b.q,type:b.type,opts:b.type=="o"?["그렇다","아니다"]:[...b.o||b.opts||[]],max:b.max,pool:b.pool||"all",anon:true,self:false,show:"top",sec:0});
+  const base=b=>({q:b.q,type:b.type,opts:b.type=="o"?["그렇다","아니다"]:[...b.o||b.opts||[]],max:b.max,pool:b.pool||"all",anon:true,self:false,show:b.show||(b.type=="n"?"top":"bar"),sec:0});
   function shelf(){
     $("#tb").innerHTML=`<div class="desk"><nav class="cats card" style="padding:10px" id="cats"></nav><section class="card"><div class="row"><input id="fd" placeholder="질문 찾기" aria-label="질문 찾기" style="flex:1 1 160px" value="${esc(find)}"><button class="sub" id="rnd">아무거나 뽑기</button></div><div class="seg" id="ft" style="margin-top:10px"></div><div class="qs" id="qs"></div></section><aside class="card cfg" id="cfg"></aside></div>`;
     $("#fd").oninput=e=>{find=e.target.value.trim();list()};
@@ -2789,10 +2801,11 @@ function desk(code,R,first){
     ${t=="n"||t=="c"?`<div><span class="lab">고르는 수</span>${seg("max",[[1,"하나"],[2,"2개"],[3,"3개"],...(cfg.max>3?[[cfg.max,cfg.max+"개"]]:[]),[0,"제한 없음"]])}</div>`:""}
     <div><span class="lab">누가 골랐는지</span>${seg("anon",[[true,"익명"],[false,"이름 보이기"]])}</div>
     ${t=="n"?`<div><span class="lab">결과 공개</span>${seg("show",[["one","1위만"],["top","3위까지"],["all","표 받은 친구 모두"]])}</div><div><span class="lab">자기 이름 고르기</span>${seg("self",[[false,"안 돼요"],[true,"돼요"]])}</div>`:""}
+    ${t=="o"||t=="c"?`<div><span class="lab">결과 모양</span>${seg("show",[["bar","막대그래프"],["num","숫자만"]])}</div>`:""}
     <div><span class="lab">시간</span>${seg("sec",[[0,"제한 없음"],[30,"30초"],[60,"1분"],[180,"3분"]])}</div>
     <p class="err" id="ce"></p><button class="go wide" id="go">투표 시작</button>${cfg.isNew?'<button class="sub wide" id="sv">내 질문으로 저장</button>':cat=="mine"&&!find?'<button class="txt" id="dl">이 질문 지우기</button>':""}`;
     $("#cq").oninput=e=>cfg.q=e.target.value;if($("#co"))$("#co").oninput=e=>cfg.opts=e.target.value.split("\n");
-    $$("#cfg [data-k]").forEach(b=>b.onclick=()=>{const v=JSON.parse(b.dataset.v),k=b.dataset.k;cfg[k]=v;if(k=="type"){cfg.opts=v=="o"?["그렇다","아니다"]:v=="c"?["",""]:[];cfg.max=1}const y=$("#cfg").scrollTop;conf();$("#cfg").scrollTop=y});
+    $$("#cfg [data-k]").forEach(b=>b.onclick=()=>{const v=JSON.parse(b.dataset.v),k=b.dataset.k;cfg[k]=v;if(k=="type"){cfg.show=v=="n"?"top":"bar";cfg.opts=v=="o"?["그렇다","아니다"]:v=="c"?["",""]:[];cfg.max=1}const y=$("#cfg").scrollTop;conf();$("#cfg").scrollTop=y});
     $("#go").onclick=start;
     if($("#sv"))$("#sv").onclick=()=>{const m=check();if(m)return $("#ce").textContent=m;LS.set("mine",[{cat:"mine",type:cfg.type,q:cfg.q.trim(),o:cfg.type=="c"?opts():[],max:cfg.max,pool:cfg.pool},...mine().filter(x=>x.q!=cfg.q.trim())]);cat="mine";cats();list();toast("내 질문에 저장했어요.")};
     if($("#dl"))$("#dl").onclick=()=>{LS.set("mine",mine().filter(x=>x.q!=pickd));cfg=pickd=null;cats();list();conf()};
@@ -2846,6 +2859,26 @@ function desk(code,R,first){
         await S.set(`${code}/votes/${c.id}/${rid()}`,JSON.stringify(c.anon?{a}:{a,w:i}));if(!seats["s"+i])await S.set(`${code}/seats/s${i}`,"booth");await S.set(`${code}/done/${c.id}/s${i}`,1);done={...done,["s"+i]:1};
         $("#bh").textContent="";$("#bx").textContent="";$("#bx").onclick=null;$("#bb").innerHTML=`<div class="mid">${BOX("happy")}<h2>투표함에 쏙 들어갔어요</h2><p>다음 친구에게 넘겨 주세요.</p></div>`;setTimeout(()=>{if($("#bb")&&cur?.id===c.id)names()},1700)})};
     names();
+  }
+  /* 진실 또는 도전: 이름을 뽑고, 뽑힌 학생이 카드를 고른다. 선생님 화면에서만 돌아간다 */
+  const tdDone=new Set(),decks={t:[],d:[]};
+  function truthDare(){
+    if(cur?.st=="open")return toast("진행 중인 투표를 먼저 마감해 주세요.");
+    const pool=()=>{const inn=R.list.map((p,i)=>i).filter(i=>seats["s"+i]);return inn.length>1?inn:R.list.map((p,i)=>i)};
+    const card=k=>{if(!decks[k].length)decks[k]=[...(k=="t"?TRUTH:DARE)].sort(()=>Math.random()-.5);return decks[k].pop()};
+    let spin;const shut=()=>{clearInterval(spin);$("#pop").innerHTML=""};
+    $("#pop").innerHTML='<div class="booth"><main class="stu td"><header><span id="tn"></span><button class="txt" id="tx">투표 화면으로</button></header><div class="mid" id="tm" aria-live="polite"></div></main></div>';
+    $("#tx").onclick=shut;const left=()=>pool().filter(i=>!tdDone.has(i));
+    const head=()=>{$("#tn").textContent=`아직 안 뽑힌 친구 ${left().length}명`};
+    const ready=()=>{head();const n=left().length;$("#tm").innerHTML=`${BOX("happy")}<h2>${n?"누가 뽑힐까요?":"모두 한 번씩 뽑혔어요"}</h2><p>대답하기 싫은 카드는 언제든 통과할 수 있어요.</p><button class="go" id="dr" style="margin-top:20px">${n?"이름 뽑기":"처음부터 다시"}</button>`;$("#dr").onclick=()=>{if(!n){tdDone.clear();return ready()}draw()}};
+    const draw=()=>{const l=left(),who=l[Math.floor(Math.random()*l.length)];let k=0;const max=matchMedia("(prefers-reduced-motion:reduce)").matches?1:18;
+      $("#tm").innerHTML='<p style="font-size:22px">두구두구두구…</p><p class="tdn" id="nn"></p>';
+      spin=setInterval(()=>{if(++k>=max){clearInterval(spin);return choose2(who)}$("#nn").textContent=nameOf(R,l[k%l.length])},90)};
+    const choose2=i=>{tdDone.add(i);head();$("#tm").innerHTML=`<p style="font-size:22px">뽑힌 친구는</p><p class="tdn">${esc(nameOf(R,i))}</p><div class="doors" style="margin-inline:auto"><button class="door s" data-c2="t"><b>진실</b><span>솔직하게 대답하기</span></button><button class="door t" data-c2="d"><b>도전</b><span>재미있는 미션 하기</span></button></div><button class="txt" id="ps" style="margin-top:16px">통과하고 다음 친구</button>`;
+      $$("[data-c2]").forEach(b=>b.onclick=()=>show(i,b.dataset.c2));$("#ps").onclick=ready};
+    const show=(i,k)=>{$("#tm").innerHTML=`<p style="font-size:22px">${esc(nameOf(R,i))}</p><section class="paper" style="margin:14px 0 22px"><span class="tag ${k=="t"?"n":"c"}">${k=="t"?"진실":"도전"}</span><h2>${esc(card(k))}</h2></section><div class="row" style="justify-content:center"><button class="go" id="ok">다 했어요</button><button class="sub" id="an">다른 카드</button><button class="sub" id="ps">통과</button></div>`;
+      $("#ok").onclick=$("#ps").onclick=ready;$("#an").onclick=()=>show(i,k)};
+    ready();
   }
   async function bots(){ // 연습용: 빈자리를 가상 학생으로 채워 투표시킨다
     const c=cur,say=["재미있어요","떡볶이","우리 반 최고","함께라서 좋아","비밀이에요","다음에도 하고 싶어요"];
